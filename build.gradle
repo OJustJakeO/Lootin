@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.github.sachin.lootin'
-version = providers.gradleProperty('releaseVersion').getOrElse('14.1.0')
+version = providers.gradleProperty('releaseVersion').getOrElse('14.1.1')
 description = 'Loot per player'
 
 java {
