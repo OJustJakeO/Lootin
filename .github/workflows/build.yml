@@ -39,6 +39,28 @@ jobs:
           fi
           jar tf "${jars[0]}" | grep -qx 'plugin.yml'
           echo "Verified ${jars[0]}"
+      - name: Smoke test on Paper 26.4.1
+        shell: bash
+        run: |
+          mkdir -p smoke/plugins
+          cp build/libs/Lootin-*.jar smoke/plugins/Lootin.jar
+          echo "eula=true" > smoke/eula.txt
+          curl --fail --location --retry 3 --output smoke/paper.jar \
+            https://api.papermc.io/v2/projects/paper/versions/26.4.1/builds/91/downloads/paper-26.4.1-91.jar
+          cd smoke
+          set +e
+          timeout 180s java -Xms1G -Xmx1G -jar paper.jar --nogui > server.log 2>&1
+          status=$?
+          set -e
+          if [[ "$status" -ne 124 && "$status" -ne 137 && "$status" -ne 0 ]]; then
+            cat server.log
+            exit "$status"
+          fi
+          if ! grep -E "Enabling Lootin v|Lootin Remastered v" server.log; then
+            cat server.log
+            echo "Paper did not report Lootin as enabled."
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         if: success()
         with:
