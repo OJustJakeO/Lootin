@@ -144,6 +144,7 @@ public class Lootin extends JavaPlugin {
         }
 
         pm.registerEvents(new AdminBrandingListener(), plugin);
+        pm.registerEvents(new PendingUpdateNoticeListener(this), plugin);
         pm.registerEvents(new ChunkLoadListener(), plugin);
         pm.registerEvents(new InventoryListeners(), plugin);
         pm.registerEvents(new ChestEvents(), plugin);
