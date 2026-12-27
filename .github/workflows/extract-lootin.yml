@@ -1,0 +1,42 @@
+name: Extract Lootin source archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Extract project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="Lootin-plugin-main.zip"
+          test -f "$archive"
+          mkdir -p /tmp/lootin-source
+          unzip -q "$archive" -d /tmp/lootin-source
+          source_dir="/tmp/lootin-source/Lootin-plugin-main"
+          test -d "$source_dir"
+          cp -a "$source_dir/." .
+          rm "$archive"
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+          else
+            git commit -m "Extract Lootin source archive"
+            git push origin HEAD:main
+          fi
