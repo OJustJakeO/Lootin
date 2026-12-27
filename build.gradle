@@ -24,11 +24,6 @@ repositories {
     maven { url = 'https://maven.enginehub.org/repo/' }
     maven { url = 'https://repo.papermc.io/repository/maven-public/' }
     maven { url = 'https://repo.repsy.io/mvn/athlaeos/valhallammo' }
-    maven { url = 'https://repo.magmaguy.com/releases' }
-    maven {
-        name = "magmaguyRepoReleases"
-        url = 'https://repo.magmaguy.com/releases'
-    }
 }
 
 dependencies {
@@ -39,7 +34,6 @@ dependencies {
     implementation 'co.aikar:acf-paper:0.5.1-SNAPSHOT'
     implementation 'com.jeff-media:MorePersistentDataTypes:2.4.0'
 //    implementation 'com.magmaguy:BetterStructures:2.4.0'
-    compileOnly('com.magmaguy:BetterStructures:2.4.0') { transitive = false }
 //    5.31.2026 bruh that Alex guy just used some AI to vibe code this ;-; no wonder why none of it works
 //    implementation files('lib/CustomStructures-1.9.0.1.jar')
 //    implementation files('lib/BetterStructures-1.6.10.jar')
@@ -58,6 +52,7 @@ sourceSets {
             // RWG 4.x is not compatible with Minecraft 1.18+; keep its legacy source out of modern builds.
             exclude 'com/github/sachin/lootin/compat/rwg/**'
             exclude 'com/github/sachin/lootin/compat/ValhallaMMOListner.java'
+            exclude 'com/github/sachin/lootin/version/**'
         }
     }
 }
