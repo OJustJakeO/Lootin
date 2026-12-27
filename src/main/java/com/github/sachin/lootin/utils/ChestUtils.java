@@ -356,7 +356,7 @@ public class ChestUtils{
     public static void updatePersistentStorageTypes(PersistentDataContainer data,Inventory inv,List<ItemStack> items,NamespacedKey key){
         data.remove(key);
         data.set(key,DataType.ITEM_STACK_ARRAY,items.toArray(new ItemStack[0]));
-        if(inv.getHolder() instanceof BlockState){
+        if(inv != null && inv.getHolder() instanceof BlockState){
             ((BlockState)inv.getHolder()).update();
         }
     }
