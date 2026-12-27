@@ -73,6 +73,7 @@ tasks.named('shadowJar') {
     archiveClassifier.set('')
     relocate 'co.aikar.commands', 'com.github.sachin.lootin.acf'
     relocate 'co.aikar.locales', 'com.github.sachin.lootin.locales'
+    relocate 'com.jeff_media.morepersistentdatatypes', 'com.github.sachin.lootin.morepersistentdatatypes'
 
     exclude 'acf-core_bg.properties'
     exclude 'acf-core_cs.properties'
