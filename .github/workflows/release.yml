@@ -57,19 +57,29 @@ jobs:
           curl --fail --location --retry 3 --output smoke/paper.jar "$paper_url"
           echo "$paper_sha  smoke/paper.jar" | sha256sum --check -
           cd smoke
-          set +e
-          timeout 180s java -Xms1G -Xmx1G -jar paper.jar --nogui > server.log 2>&1
-          status=$?
-          set -e
-          if [[ "$status" -ne 124 && "$status" -ne 137 && "$status" -ne 0 ]]; then
+          java -Xms1G -Xmx1G -jar paper.jar --nogui > server.log 2>&1 &
+          server_pid=$!
+          enabled=0
+          for _ in $(seq 1 90); do
+            if grep -E "Enabling Lootin v|Lootin Remastered v" server.log; then
+              enabled=1
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$enabled" -ne 1 ]]; then
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" || true
             cat server.log
-            exit "$status"
-          fi
-          if ! grep -E "Enabling Lootin v|Lootin Remastered v" server.log; then
-            cat server.log
-            echo "Paper did not report Lootin as enabled."
+            echo "Paper did not enable Lootin within 90 seconds."
             exit 1
           fi
+          # This is a startup smoke test, not a gameplay soak test.
+          kill "$server_pid" 2>/dev/null || true
+          wait "$server_pid" || true
       - name: Verify and checksum release JAR
         shell: bash
         run: |
