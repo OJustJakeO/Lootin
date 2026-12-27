@@ -158,7 +158,7 @@ public class Lootin extends JavaPlugin {
         // }
         if (pm.isPluginEnabled("Oh_the_dungeons_youll_go")) {
             getLogger().info("Found OhTheDungeons, registering listeners...");
-            pm.registerEvents(new OTDLootListener(), plugin);
+            new OTDLootListener().register();
         }
         // if(pm.isPluginEnabled("Realistic_World")){
         // getLogger().info("Found RealisticWorldGenerator, trying to register
