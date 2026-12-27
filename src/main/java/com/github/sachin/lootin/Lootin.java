@@ -160,7 +160,7 @@ public class Lootin extends JavaPlugin {
         if (pm.isPluginEnabled("BetterStructures")) {
             this.isRunningBetterStructures = true;
             getLogger().info("Found BetterStructures, registering listeners...");
-            pm.registerEvents(new BetterStructuresListener(), plugin);
+            new BetterStructuresListener().register();
         }
 
         if (isRunningProtocolLib) {
