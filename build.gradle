@@ -50,13 +50,19 @@ dependencies {
 
     compileOnly 'me.athlaeos:valhallammo-dist:dev-0.4'
     compileOnly 'me.clip:placeholderapi:2.12.2'
-    compileOnly 'com.syntaxphoenix.syntaxapi:nbt:2.0.13'
-    compileOnly 'com.syntaxphoenix.syntaxapi:random:2.0.12'
-    compileOnly 'net.sourcewriters.spigot.rwg:legacy-api:3.0.0'
     compileOnly 'com.comphenix.protocol:ProtocolLib:4.7.0'
     compileOnly('com.sk89q.worldguard:worldguard-bukkit:7.0.17') { transitive = false }
     compileOnly('com.sk89q.worldguard:worldguard-core:7.0.17') { transitive = false }
     compileOnly('com.sk89q.worldedit:worldedit-core:7.3.18') { transitive = false }
+}
+
+sourceSets {
+    main {
+        java {
+            // RWG 4.x is not compatible with Minecraft 1.18+; keep its legacy source out of modern builds.
+            exclude 'com/github/sachin/lootin/compat/rwg/**'
+        }
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {
