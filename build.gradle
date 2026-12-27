@@ -43,7 +43,7 @@ dependencies {
     compileOnly 'me.clip:placeholderapi:2.12.2'
     compileOnly 'com.comphenix.protocol:ProtocolLib:4.7.0'
     compileOnly('com.sk89q.worldguard:worldguard-bukkit:7.0.17') { transitive = false }
-    compileOnly('com.sk89q.worldguard:worldguard-core:7.0.17') { transitive = false }
+    compileOnly('com.sk89q.worldguard:worldguard-core:7.0.22') { transitive = false }
     compileOnly('com.sk89q.worldedit:worldedit-core:7.3.18') { transitive = false }
 }
 
