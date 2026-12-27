@@ -3,7 +3,7 @@ version: ${version}
 main: com.github.sachin.lootin.Lootin
 api-version: '26.4.1'
 authors: [ sachingorkar, DerexXD ]
-softdepend: [ElytraVaults,Terra,CustomStructures,Oh_the_dungeons_youll_go,PlaceholderAPI,ProtocolLib,TerraformGenerator,ValhallaMMO,BetterStructures,WorldGuard,JustLootIt]
+softdepend: [ElytraVaults,Terra,CustomStructures,Oh_the_dungeons_youll_go,PlaceholderAPI,ProtocolLib,TerraformGenerator,BetterStructures,WorldGuard,JustLootIt]
 description: Loot per player
 api: []
 folia-supported: false
