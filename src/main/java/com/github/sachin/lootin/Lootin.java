@@ -365,6 +365,10 @@ public class Lootin extends JavaPlugin {
         }
     }
 
+    public String getPrefix() {
+        return ChatColor.translateAlternateColorCodes('&', getConfig().getString("messages.prefix", ""));
+    }
+
     public void debug(String message) {
         if (getConfig().getBoolean(LConstants.DEBUG_MODE) && message != null) {
             getServer().getConsoleSender().sendMessage(ChatColor.translateAlternateColorCodes('&', message));
