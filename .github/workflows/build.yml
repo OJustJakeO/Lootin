@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: lootin-build-${{ github.ref }}
   cancel-in-progress: true
@@ -15,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,8 +29,19 @@ jobs:
           gradle-version: '9.2.1'
       - name: Build with Gradle
         run: gradle --no-daemon clean build
+      - name: Verify release JAR
+        shell: bash
+        run: |
+          mapfile -t jars < <(find build/libs -maxdepth 1 -type f -name 'Lootin-*.jar' -print)
+          if [[ "${#jars[@]}" -ne 1 ]]; then
+            echo "Expected exactly one Lootin plugin JAR; found ${#jars[@]}."
+            exit 1
+          fi
+          jar tf "${jars[0]}" | grep -qx 'plugin.yml'
+          echo "Verified ${jars[0]}"
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: Lootin-14.1.0
-          path: build/libs/*.jar
+          name: Lootin-${{ github.sha }}
+          path: build/libs/Lootin-*.jar
+          if-no-files-found: error
