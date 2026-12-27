@@ -30,8 +30,8 @@ jobs:
       - name: Validate release tag
         shell: bash
         run: |
-          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Release tags must use vMAJOR.MINOR.PATCH."
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]; then
+            echo "Release tags must use vMAJOR.MINOR.PATCH or vMAJOR.MINOR.PATCH-rc.N."
             exit 1
           fi
       - name: Build release JAR
@@ -101,7 +101,7 @@ jobs:
         with:
           name: Lootin ${{ github.ref_name }}
           generate_release_notes: true
-          prerelease: false
+          prerelease: ${{ contains(github.ref_name, '-rc.') }}
           draft: false
           files: |
             release-assets/Lootin-*.jar
