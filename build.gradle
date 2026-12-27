@@ -33,6 +33,7 @@ dependencies {
 
     implementation 'co.aikar:acf-paper:0.5.1-SNAPSHOT'
     implementation 'com.jeff-media:MorePersistentDataTypes:2.4.0'
+    implementation 'com.google.code.gson:gson:2.13.2'
 //    implementation 'com.magmaguy:BetterStructures:2.4.0'
 //    5.31.2026 bruh that Alex guy just used some AI to vibe code this ;-; no wonder why none of it works
 //    implementation files('lib/CustomStructures-1.9.0.1.jar')
@@ -74,6 +75,7 @@ tasks.named('shadowJar') {
     relocate 'co.aikar.commands', 'com.github.sachin.lootin.acf'
     relocate 'co.aikar.locales', 'com.github.sachin.lootin.locales'
     relocate 'com.jeff_media.morepersistentdatatypes', 'com.github.sachin.lootin.morepersistentdatatypes'
+    relocate 'com.google.gson', 'com.github.sachin.lootin.gson'
 
     exclude 'acf-core_bg.properties'
     exclude 'acf-core_cs.properties'
