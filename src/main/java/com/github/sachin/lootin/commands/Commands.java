@@ -3,8 +3,6 @@ package com.github.sachin.lootin.commands;
 import java.io.File;
 import com.github.sachin.lootin.Lootin;
 import com.github.sachin.lootin.compat.PaperCompat;
-import com.github.sachin.lootin.compat.rwg.RWGCompat;
-import com.github.sachin.lootin.compat.rwg.util.inventory.RwgInventory;
 // import com.github.sachin.lootin.compat.rwg.RWGCompat; // RWG support disabled
 // import com.github.sachin.lootin.compat.rwg.util.inventory.RwgInventory; // RWG support disabled
 import com.github.sachin.lootin.utils.*;
@@ -271,46 +269,5 @@ public class Commands extends BaseCommand{
     }
 
 
-        @Subcommand("rwg loottable")
-    public void onRwgLoottableCommand(Player player){
-        if(!testRwg(player)) {
-            return;
-        }
-        RWGCompat compat = plugin.rwgCompat;
-        RwgInventory inventory = new RwgInventory(compat.getHeads(), compat.getApi().getChestStorage());
-        inventory.populate();
-        player.openInventory(inventory.getInventory());
-    }
-
-    @Subcommand("rwg elytra")
-    public void onRwgElytraCommand(Player player) {
-        if(!testRwg(player)) {
-            return;
-        }
-        ItemStack itemStack = new ItemStack(Material.OAK_SIGN);
-        ItemMeta meta = itemStack.getItemMeta();
-        meta.setDisplayName(ChatColor.GOLD + "RWG Elytra ItemFrame");
-        meta.getPersistentDataContainer().set(LConstants.RWG_IDENTITY_KEY, PersistentDataType.BYTE, (byte) 0);
-        itemStack.setItemMeta(meta);
-        player.getInventory().addItem(itemStack);
-        player.sendMessage(plugin.getPrefix() + ChatColor.GREEN + "You received a Lootin Elytra ItemFrame Placeholder for RWG schematics");
-    }
-
-    private boolean testRwg(Player player) {
-        if(!player.hasPermission("lootin.command.rwg.loottable")){
-            plugin.sendPlayerMessage(LConstants.NO_PERMISSION,player);
-            return false;
-        }
-        RWGCompat compat = plugin.rwgCompat;
-        if(compat == null){
-            player.sendMessage(plugin.getPrefix()+ChatColor.RED+"You need Realistic World Generator plugin installed to use this command");
-            return false; 
-        }
-        if(compat.isSetupFailed()) {
-            player.sendMessage(plugin.getPrefix() + ChatColor.RED + "This feature is not available because the addon setup failed");
-            return false;
-        }
-        return true;
-    }
-
+    
 }
