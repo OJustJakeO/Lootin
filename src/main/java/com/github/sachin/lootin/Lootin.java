@@ -151,7 +151,7 @@ public class Lootin extends JavaPlugin {
         if (pm.isPluginEnabled("CustomStructures")) {
             this.isRunningCustomStructures = true;
             getLogger().info("Found CustomStructures, registering listeners...");
-            pm.registerEvents(new CustomStructuresListener(), plugin);
+            new CustomStructuresListener().register();
         }
         if (pm.isPluginEnabled("Oh_the_dungeons_youll_go")) {
             getLogger().info("Found OhTheDungeons, registering listeners...");
