@@ -7,7 +7,7 @@ import java.util.*;
 import com.github.sachin.lootin.commands.Commands;
 import com.github.sachin.lootin.compat.*;
 import com.github.sachin.lootin.compat.justlootit.JustLootItConflictListener;
-// import com.github.sachin.lootin.compat.rwg.RWGCompat; // RWG support disabled
+import com.github.sachin.lootin.compat.rwg.RWGCompat;
 import com.github.sachin.lootin.compat.scheduler.BukkitScheduler;
 import com.github.sachin.lootin.compat.scheduler.PaperScheduler;
 import com.github.sachin.lootin.compat.scheduler.Scheduler;
@@ -41,7 +41,7 @@ public class Lootin extends JavaPlugin {
     private PaperCommandManager commandManager;
 
     private Scheduler scheduler;
-    // public RWGCompat rwgCompat; // RWG support disabled
+    public RWGCompat rwgCompat;
     public List<Location> currentChestviewers = new ArrayList<>();
     public List<StorageMinecart> currentMinecartviewers = new ArrayList<>();
 
@@ -159,19 +159,16 @@ public class Lootin extends JavaPlugin {
             getLogger().info("Found OhTheDungeons, registering listeners...");
             new OTDLootListener().register();
         }
-        // if(pm.isPluginEnabled("Realistic_World")){
-        // getLogger().info("Found RealisticWorldGenerator, trying to register
-        // compatibility addon...");
-        // this.rwgCompat = new RWGCompat();
-        // if (rwgCompat.enableRwgSupport(pm.getPlugin("Realistic_World"))) {
-        // rwgCompat.setup();
-        // getLogger().info("RealisticWorldGenerator addon successfully registered and
-        // installed");
-        // } else {
-        // getLogger().info("No need to register RealisticWorldGenerator compatibility
-        // addon");
-        // }
-        // }
+        if (pm.isPluginEnabled("Realistic_World")) {
+            getLogger().info("Found RealisticWorldGenerator, registering compatibility addon...");
+            this.rwgCompat = new RWGCompat();
+            if (rwgCompat.enableRwgSupport(pm.getPlugin("Realistic_World"))) {
+                rwgCompat.setup();
+                getLogger().info("RealisticWorldGenerator addon registered.");
+            } else {
+                getLogger().info("RealisticWorldGenerator compatibility is not available for this version.");
+            }
+        }
         if (pm.isPluginEnabled("BetterStructures")) {
             this.isRunningBetterStructures = true;
             getLogger().info("Found BetterStructures, registering listeners...");
