@@ -353,6 +353,10 @@ public class Lootin extends JavaPlugin {
         }
     }
 
+    public String getMessage(String key, Player player) {
+        return MessageUtils.getMessageStatic(key, player);
+    }
+
     public String getPrefix() {
         return ChatColor.translateAlternateColorCodes('&', getConfig().getString("messages.prefix", ""));
     }
