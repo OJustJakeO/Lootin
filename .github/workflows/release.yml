@@ -10,6 +10,7 @@ on:
       - 'v*'
     branches:
       - 'v*-rc.*'
+      - 'v*.*.*'
 
 jobs:
   build:
