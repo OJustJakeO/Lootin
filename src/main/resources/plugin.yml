@@ -6,7 +6,7 @@ authors: [ sachingorkar, DerexXD ]
 softdepend: [ElytraVaults,Terra,CustomStructures,Oh_the_dungeons_youll_go,PlaceholderAPI,ProtocolLib,TerraformGenerator,ValhallaMMO,BetterStructures,WorldGuard,JustLootIt]
 description: Loot per player
 api: []
-folia-supported: true
+folia-supported: false
 
 
 permissions:
