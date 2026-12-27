@@ -28,6 +28,7 @@ messages:
   elytra-item-frame-removed: "&aElytra ItemFrame removed."
   cant-put-items-in-loot-container: "&cCan't put items in loot containers!!"
   look-at-container: "&cLook at a container while executing command!"
+  converting-from-justlootit: "&eConverting this container from JustLootIt. Please wait..."
 
 # when set to false, on breaking any lootin container by a player, the contents that belong to player's unique loot will drop.
 # when set to true, on breaking any lootin container nothing will drop.
@@ -35,6 +36,9 @@ delete-items-on-break: true
 
 # weather or not to prevent lootin chest from being exploded by tnt,creepers,respawn_anchor or bed
 prevent-explosions: true
+
+# Prevent hoppers and hopper minecarts from extracting loot from per-player containers.
+prevent-hopper-extraction: true
 
 # list of worlds where lootin will not modify loot chests
 black-list-worlds: []
@@ -57,6 +61,11 @@ black-list-otd-structures: []
 # if set to false, if the loot chest block is claimed, player will not able to open lootin chest 
 bypass-grief-plugins: true
 
+# Optional lossless migration of JustLootIt containers when that plugin is removed.
+convert-justlootit-containers: true
+keep-justlootit-keys: true
+log-justlootit-conversions: true
+
 # REQUIRES WorldGuard Plugin installed
 # determines the default world guard flag value for "lootin-container-access" flag
 default-worldguard-flag-value: true
@@ -72,5 +81,8 @@ prevent-filling-containers:
 # for how much time(in ticks) to keep the cached container data in memory
 # once the cached data is cleared from memory, it is stored in Lootin/data folder
 keep-in-memory: 6000
+
+# Regenerate the same loot table with a fresh seed for each player.
+reset-seed-on-fill: false
 
   
