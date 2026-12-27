@@ -8,9 +8,12 @@ on:
   push:
     tags:
       - 'v*'
+    branches:
+      - 'v*-rc.*'
 
 jobs:
   build:
+    if: github.ref_type == 'branch' || !contains(github.ref_name, '-rc.')
     runs-on: ubuntu-latest
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
@@ -87,6 +90,7 @@ jobs:
           if-no-files-found: error
 
   publish:
+    if: github.ref_type == 'branch' || !contains(github.ref_name, '-rc.')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -100,6 +104,8 @@ jobs:
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           name: Lootin ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-rc.') }}
           draft: false
