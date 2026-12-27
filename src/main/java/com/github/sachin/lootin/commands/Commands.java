@@ -3,6 +3,8 @@ package com.github.sachin.lootin.commands;
 import java.io.File;
 import com.github.sachin.lootin.Lootin;
 import com.github.sachin.lootin.compat.PaperCompat;
+import com.github.sachin.lootin.compat.rwg.RWGCompat;
+import com.github.sachin.lootin.compat.rwg.util.inventory.RwgInventory;
 // import com.github.sachin.lootin.compat.rwg.RWGCompat; // RWG support disabled
 // import com.github.sachin.lootin.compat.rwg.util.inventory.RwgInventory; // RWG support disabled
 import com.github.sachin.lootin.utils.*;
@@ -269,8 +271,7 @@ public class Commands extends BaseCommand{
     }
 
 
-    /* RWG support disabled
-    @Subcommand("rwg loottable")
+        @Subcommand("rwg loottable")
     public void onRwgLoottableCommand(Player player){
         if(!testRwg(player)) {
             return;
@@ -311,6 +312,5 @@ public class Commands extends BaseCommand{
         }
         return true;
     }
-    */
-    
+
 }
