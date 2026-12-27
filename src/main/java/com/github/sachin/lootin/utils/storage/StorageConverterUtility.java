@@ -12,6 +12,7 @@ import org.bukkit.block.Container;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.persistence.PersistentDataHolder;
 import org.bukkit.persistence.PersistentDataType;
 
@@ -36,7 +37,9 @@ public class StorageConverterUtility {
             if(key.getNamespace().equals("lootin") && isValidUUID(key.getKey())){
                 if(holder.getPersistentDataContainer().has(key, PersistentDataType.STRING)){
                     List<ItemStack> oldItems = ItemSerializer.deserialize(holder.getPersistentDataContainer().get(key,PersistentDataType.STRING));
-                    ChestUtils.updatePersistentStorageTypes(holder.getPersistentDataContainer(),((Container)holder).getInventory(),oldItems,key);
+                    ChestUtils.updatePersistentStorageTypes(holder.getPersistentDataContainer(),
+                            holder instanceof InventoryHolder inventoryHolder ? inventoryHolder.getInventory() : null,
+                            oldItems, key);
                 }
                 if(holder.getPersistentDataContainer().has(key,DataType.ITEM_STACK_ARRAY)){
                     ItemStack[] items = holder.getPersistentDataContainer().get(key, DataType.ITEM_STACK_ARRAY);
