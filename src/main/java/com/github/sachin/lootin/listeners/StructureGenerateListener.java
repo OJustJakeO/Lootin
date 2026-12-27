@@ -9,6 +9,7 @@ import org.bukkit.World;
 import org.bukkit.block.BlockState;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.minecart.StorageMinecart;
 import org.bukkit.entity.ItemFrame;
 import org.bukkit.entity.minecart.StorageMinecart;
 import org.bukkit.event.EventHandler;
@@ -72,8 +73,7 @@ public class StructureGenerateListener extends BaseListener {
     }
 
     public boolean minecartTransformer(@NotNull LimitedRegion region, int x, int y, int z, @NotNull Entity entity, boolean allowedToSpawn) {
-        if(entity.getType()==EntityType.MINECART_CHEST){
-            StorageMinecart minecart = (StorageMinecart) entity;
+        if(entity instanceof StorageMinecart minecart){
             if (!ChestUtils.isLootinContainer(minecart, null, ContainerType.MINECART)){
                 if(minecart.getLootTable() == null || Lootin.getPlugin().isBlackListedLootable(minecart.getLootTable(),minecart.getWorld())) {
                     return allowedToSpawn;

@@ -12,6 +12,7 @@ import org.bukkit.block.Container;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.persistence.PersistentDataHolder;
 import org.bukkit.persistence.PersistentDataType;
 
@@ -36,7 +37,9 @@ public class StorageConverterUtility {
             if(key.getNamespace().equals("lootin") && isValidUUID(key.getKey())){
                 if(holder.getPersistentDataContainer().has(key, PersistentDataType.STRING)){
                     List<ItemStack> oldItems = ItemSerializer.deserialize(holder.getPersistentDataContainer().get(key,PersistentDataType.STRING));
-                    ChestUtils.updatePersistentStorageTypes(holder.getPersistentDataContainer(),((Container)holder).getInventory(),oldItems,key);
+                    ChestUtils.updatePersistentStorageTypes(holder.getPersistentDataContainer(),
+                            holder instanceof InventoryHolder inventoryHolder ? inventoryHolder.getInventory() : null,
+                            oldItems, key);
                 }
                 if(holder.getPersistentDataContainer().has(key,DataType.ITEM_STACK_ARRAY)){
                     ItemStack[] items = holder.getPersistentDataContainer().get(key, DataType.ITEM_STACK_ARRAY);
@@ -162,19 +165,33 @@ public class StorageConverterUtility {
     }
 
     private static void writeToFile(byte[] data,UUID containerID) throws IOException {
-        File file = new File(getDataFile(),containerID.toString());
-        if(!file.exists()) file.createNewFile();
-        try (FileOutputStream fileOutputStream = new FileOutputStream(file)) {
-            fileOutputStream.write(data);
+        File directory = getDataFile();
+        java.nio.file.Files.createDirectories(directory.toPath());
+        java.nio.file.Path target = directory.toPath().resolve(containerID.toString());
+        if (java.nio.file.Files.isSymbolicLink(target)) {
+            throw new IOException("Refusing to overwrite a symbolic-link loot data file.");
+        }
+        java.nio.file.Path temporary = java.nio.file.Files.createTempFile(directory.toPath(),
+                containerID.toString() + "-", ".tmp");
+        try {
+            try (java.io.OutputStream output = java.nio.file.Files.newOutputStream(temporary)) {
+                output.write(data);
+            }
+            try {
+                java.nio.file.Files.move(temporary, target,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+                        java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+            } catch (java.nio.file.AtomicMoveNotSupportedException ignored) {
+                java.nio.file.Files.move(temporary, target,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            java.nio.file.Files.deleteIfExists(temporary);
         }
     }
 
     private static byte[] readFromFile(File file) throws IOException {
-        try (FileInputStream fileInputStream = new FileInputStream(file)) {
-            byte[] data = new byte[fileInputStream.available()];
-            fileInputStream.read(data);
-            return data;
-        }
+        return java.nio.file.Files.readAllBytes(file.toPath());
     }
 
     public static boolean isValidUUID(String string){

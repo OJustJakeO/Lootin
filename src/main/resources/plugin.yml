@@ -1,15 +1,18 @@
 name: Lootin
-version: ${project.version}
+version: ${version}
 main: com.github.sachin.lootin.Lootin
-api-version: 1.16
-authors: [ sachingorkar ]
-softdepend: [Terra,CustomStructures,Oh_the_dungeons_youll_go,PlaceholderAPI,ProtocolLib,Realistic_World,BetterStructures,WorldGuard]
+api-version: '26.4.1'
+authors: [ FishCrazy004, sachingorkar, DerexXD ]
+softdepend: [ElytraVaults,Terra,CustomStructures,Oh_the_dungeons_youll_go,PlaceholderAPI,ProtocolLib,TerraformGenerator,BetterStructures,WorldGuard,JustLootIt]
 description: Loot per player
 api: []
-folia-supported: true
+folia-supported: false
 
 
 permissions:
+  lootin.admin:
+    description: Receives Lootin administrator branding and notices.
+    default: op
   lootin.breakchest.bypass:
     default: op
   lootin.breakelytraitemframe.bypass:
@@ -22,8 +25,8 @@ permissions:
     default: op
     children:
       lootin.command.reload: true
-      lootin.command.rwggive: true
       lootin.command.set: true
       lootin.command.info: true
       lootin.command.clear: true
       lootin.command.test: true
+      lootin.command.stats: true

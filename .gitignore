@@ -1,5 +1,15 @@
+# derexXD
+# Gradle directories
+.gradle/
+build/
+*.jar
+!lib/**/*.jar
+/bin
+/temporary
+
 # User-specific stuff
 .idea/
+.java-home
 
 *.iml
 *.ipr

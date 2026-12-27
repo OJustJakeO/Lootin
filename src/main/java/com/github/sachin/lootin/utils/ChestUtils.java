@@ -154,11 +154,11 @@ public class ChestUtils{
         if(plugin.isRunningCustomStructures &&
            plugin.getWorldManager().shouldResetSeed(player.getWorld().getName()) &&
            data.has(LConstants.CUSTOM_STRUC_KEY,PersistentDataType.STRING)){
-            if(CustomStructuresListener.isMinecraftLoottable((Container) container)){
-                lootTableKey = CustomStructuresListener.getLoottables((Container) container).next().getName();
-            }
-            else{
-                CustomStructuresListener.reFillContainer((Container) container);
+            String customMinecraftTable = CustomStructuresListener.getMinecraftLootTableKey((Container) container);
+            if (customMinecraftTable != null) {
+                lootTableKey = customMinecraftTable;
+            } else {
+                CustomStructuresListener.refillCustomContainer((Container) container);
                 return;
             }
         }
@@ -175,7 +175,7 @@ public class ChestUtils{
         }
         if(lootTableKey != null){
             inventory.clear();
-            plugin.getPrilib().getNmsHandler().fill(player,container,lootTableKey,plugin.getWorldManager().shouldResetSeed(player.getWorld().getName()));
+            LootTableFiller.fill(player,container,lootTableKey,plugin.getWorldManager().shouldResetSeed(player.getWorld().getName()));
         }
     }
 
@@ -356,7 +356,7 @@ public class ChestUtils{
     public static void updatePersistentStorageTypes(PersistentDataContainer data,Inventory inv,List<ItemStack> items,NamespacedKey key){
         data.remove(key);
         data.set(key,DataType.ITEM_STACK_ARRAY,items.toArray(new ItemStack[0]));
-        if(inv.getHolder() instanceof BlockState){
+        if(inv != null && inv.getHolder() instanceof BlockState){
             ((BlockState)inv.getHolder()).update();
         }
     }
