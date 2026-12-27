@@ -25,7 +25,6 @@ repositories {
     maven { url = 'https://repo.papermc.io/repository/maven-public/' }
     maven { url = 'https://repo.repsy.io/mvn/athlaeos/valhallammo' }
     maven { url = 'https://repo.magmaguy.com/releases' }
-    maven { url = 'https://repo.ryandw11.com/repository/maven-releases/' }
     maven {
         name = "magmaguyRepoReleases"
         url = 'https://repo.magmaguy.com/releases'
@@ -45,7 +44,6 @@ dependencies {
 //    implementation files('lib/CustomStructures-1.9.0.1.jar')
 //    implementation files('lib/BetterStructures-1.6.10.jar')
     // OhTheDungeonsYoullGo is integrated through a reflective event bridge; no compile-time jar needed.
-    compileOnly('com.ryandw11:CustomStructures:1.9.1') { transitive = false }
 
     compileOnly 'me.clip:placeholderapi:2.12.2'
     compileOnly 'com.comphenix.protocol:ProtocolLib:4.7.0'
