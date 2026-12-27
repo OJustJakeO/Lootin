@@ -33,7 +33,7 @@ dependencies {
 
     implementation 'co.aikar:acf-paper:0.5.1-SNAPSHOT'
     implementation 'com.jeff-media:MorePersistentDataTypes:2.4.0'
-    implementation 'com.google.code.gson:gson:2.13.2'
+    implementation 'com.google.code.gson:gson:2.15.0'
 //    implementation 'com.magmaguy:BetterStructures:2.4.0'
 //    5.31.2026 bruh that Alex guy just used some AI to vibe code this ;-; no wonder why none of it works
 //    implementation files('lib/CustomStructures-1.9.0.1.jar')
