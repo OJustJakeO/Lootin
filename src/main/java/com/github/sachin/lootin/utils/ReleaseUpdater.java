@@ -57,6 +57,12 @@ public final class ReleaseUpdater {
                         .GET().build();
 
                 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+                if (response.statusCode() == 404) {
+                    // GitHub returns 404 from /releases/latest when the repository has
+                    // no published stable release yet (for example, only prereleases exist).
+                    plugin.getLogger().info("No stable Lootin release is published yet; automatic updates will retry on next startup.");
+                    return;
+                }
                 if (response.statusCode() != 200) {
                     throw new IllegalStateException("GitHub release check returned HTTP " + response.statusCode());
                 }
