@@ -38,7 +38,6 @@ dependencies {
     compileOnly 'org.jetbrains:annotations:21.0.1'
 
     implementation 'co.aikar:acf-paper:0.5.1-SNAPSHOT'
-    implementation 'com.github.sachingorkar102:PriLib:1.0'
     implementation 'com.jeff-media:MorePersistentDataTypes:2.4.0'
 //    implementation 'com.magmaguy:BetterStructures:2.4.0'
     compileOnly('com.magmaguy:BetterStructures:2.4.0') { transitive = false }
@@ -81,7 +80,6 @@ tasks.named('shadowJar') {
     archiveClassifier.set('')
     relocate 'co.aikar.commands', 'com.github.sachin.lootin.acf'
     relocate 'co.aikar.locales', 'com.github.sachin.lootin.locales'
-    relocate 'com.github.sachin.prilib', 'com.github.sachin.lootin.prilib'
 
     exclude 'acf-core_bg.properties'
     exclude 'acf-core_cs.properties'
