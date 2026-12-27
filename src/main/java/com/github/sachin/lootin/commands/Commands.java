@@ -1,9 +1,10 @@
 package com.github.sachin.lootin.commands;
 
+import java.io.File;
 import com.github.sachin.lootin.Lootin;
 import com.github.sachin.lootin.compat.PaperCompat;
-import com.github.sachin.lootin.compat.rwg.RWGCompat;
-import com.github.sachin.lootin.compat.rwg.util.inventory.RwgInventory;
+// import com.github.sachin.lootin.compat.rwg.RWGCompat; // RWG support disabled
+// import com.github.sachin.lootin.compat.rwg.util.inventory.RwgInventory; // RWG support disabled
 import com.github.sachin.lootin.utils.*;
 
 import com.github.sachin.lootin.utils.storage.LootinContainer;
@@ -47,10 +48,10 @@ public class Commands extends BaseCommand{
     public void onCommand(CommandSender sender){
         if(sender.hasPermission("lootin.command.reload")){
             plugin.reloadConfigs();
-            sender.sendMessage(plugin.getMessage(LConstants.RELOADED,null));
+            sender.sendMessage(MessageUtils.getMessageStatic(LConstants.RELOADED, null));
         }
         else{
-            sender.sendMessage(plugin.getMessage(LConstants.NO_PERMISSION,null));
+            sender.sendMessage(MessageUtils.getMessageStatic(LConstants.NO_PERMISSION, null));
         }
     }
 
@@ -103,7 +104,8 @@ public class Commands extends BaseCommand{
     }
 
     private void handleMinecartContainer(Player player) {
-        RayTraceResult raytrace = player.getWorld().rayTraceEntities(player.getEyeLocation(), player.getEyeLocation().getDirection(), 4, (en) -> en.getType() == EntityType.MINECART_CHEST);
+        RayTraceResult raytrace = player.getWorld().rayTraceEntities(player.getEyeLocation(),
+                player.getEyeLocation().getDirection(), 4, (en) -> en.getType() == EntityType.CHEST_MINECART);
         if (raytrace != null && raytrace.getHitEntity() != null) {
             StorageMinecart minecart = (StorageMinecart) raytrace.getHitEntity();
             if (!minecart.getInventory().isEmpty()) {
@@ -217,7 +219,8 @@ public class Commands extends BaseCommand{
         LootinContainer lootinContainer = null;
         PersistentDataHolder holder = null;
         RayTraceResult blockRay = player.rayTraceBlocks(4);
-        RayTraceResult entiryRay = player.getWorld().rayTraceEntities(player.getEyeLocation(), player.getEyeLocation().getDirection(), 4,(en) -> en.getType()==EntityType.MINECART_CHEST);
+        RayTraceResult entiryRay = player.getWorld().rayTraceEntities(player.getEyeLocation(),
+                player.getEyeLocation().getDirection(), 4,(en) -> en.getType()==EntityType.CHEST_MINECART);
         if(blockRay != null && blockRay.getHitBlock().getState() instanceof PersistentDataHolder){
             holder = (PersistentDataHolder) blockRay.getHitBlock().getState();
 
@@ -237,7 +240,36 @@ public class Commands extends BaseCommand{
         return lootinContainer;
     }
 
+    @Subcommand("stats")
+    public void onStats(CommandSender sender) {
+        if (!sender.hasPermission("lootin.command.stats")) {
+            sender.sendMessage(MessageUtils.getMessageStatic(LConstants.NO_PERMISSION, null));
+            return;
+        }
 
+        File dataFolder = new File(plugin.getDataFolder(), "data");
+        String[] dataFiles = dataFolder.list();
+        int diskCount = dataFiles != null ? dataFiles.length : 0;
+
+        sender.sendMessage(ChatColor.DARK_GRAY + "" + ChatColor.STRIKETHROUGH + "--------------------------------------------------");
+        sender.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + "Lootin Remastered " + ChatColor.GRAY + "v" + plugin.getDescription().getVersion() + ChatColor.DARK_GRAY + " | " + ChatColor.YELLOW + "Diagnostics & Stats");
+        sender.sendMessage(ChatColor.DARK_GRAY + "" + ChatColor.STRIKETHROUGH + "--------------------------------------------------");
+        sender.sendMessage(ChatColor.GRAY + "• Containers in Memory: " + ChatColor.GREEN + plugin.cachedContainers.size());
+        sender.sendMessage(ChatColor.GRAY + "• Active Chest Viewers: " + ChatColor.GREEN + plugin.currentChestviewers.size());
+        sender.sendMessage(ChatColor.GRAY + "• Active Minecart Viewers: " + ChatColor.GREEN + plugin.currentMinecartviewers.size());
+        sender.sendMessage(ChatColor.GRAY + "• Persisted Containers (Disk): " + ChatColor.GREEN + diskCount);
+        sender.sendMessage(ChatColor.GRAY + "• Platform: " + ChatColor.WHITE + (plugin.isRunningPurpur ? "Purpur" : (plugin.isRunningPaper ? "Paper" : "Spigot/CraftBukkit")));
+        sender.sendMessage(ChatColor.GRAY + "• Hopper Extraction Protection: " + (plugin.getConfig().getBoolean(LConstants.PREVENT_HOPPER_EXTRACTION, true) ? ChatColor.GREEN + "Enabled" : ChatColor.RED + "Disabled"));
+        sender.sendMessage(ChatColor.GRAY + "• JustLootIt Migration: " + (plugin.getConfig().getBoolean(LConstants.CONVERT_JUSTLOOTIT_CONTAINERS, true) ? ChatColor.GREEN + "Enabled" : ChatColor.RED + "Disabled"));
+        sender.sendMessage(ChatColor.GRAY + "• Integrations: " +
+                ChatColor.GRAY + "WorldGuard (" + (plugin.isRunningWG ? ChatColor.GREEN + "yes" : ChatColor.RED + "no") + ChatColor.GRAY + "), " +
+                ChatColor.GRAY + "ProtocolLib (" + (plugin.isRunningProtocolLib ? ChatColor.GREEN + "yes" : ChatColor.RED + "no") + ChatColor.GRAY + "), " +
+                ChatColor.GRAY + "BetterStructures (" + (plugin.isRunningBetterStructures ? ChatColor.GREEN + "yes" : ChatColor.RED + "no") + ChatColor.GRAY + ")");
+        sender.sendMessage(ChatColor.DARK_GRAY + "" + ChatColor.STRIKETHROUGH + "--------------------------------------------------");
+    }
+
+
+    /* RWG support disabled
     @Subcommand("rwg loottable")
     public void onRwgLoottableCommand(Player player){
         if(!testRwg(player)) {
@@ -279,5 +311,6 @@ public class Commands extends BaseCommand{
         }
         return true;
     }
+    */
     
 }
