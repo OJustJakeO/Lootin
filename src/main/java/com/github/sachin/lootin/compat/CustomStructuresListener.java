@@ -11,7 +11,7 @@ import org.bukkit.block.Chest;
 import org.bukkit.block.Container;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventPriority;
-import org.bukkit.event.EventExecutor;
+import org.bukkit.plugin.EventExecutor;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.lang.reflect.Method;
