@@ -154,11 +154,11 @@ public class ChestUtils{
         if(plugin.isRunningCustomStructures &&
            plugin.getWorldManager().shouldResetSeed(player.getWorld().getName()) &&
            data.has(LConstants.CUSTOM_STRUC_KEY,PersistentDataType.STRING)){
-            if(CustomStructuresListener.isMinecraftLoottable((Container) container)){
-                lootTableKey = CustomStructuresListener.getLoottables((Container) container).next().getName();
-            }
-            else{
-                CustomStructuresListener.reFillContainer((Container) container);
+            String customMinecraftTable = CustomStructuresListener.getMinecraftLootTableKey((Container) container);
+            if (customMinecraftTable != null) {
+                lootTableKey = customMinecraftTable;
+            } else {
+                CustomStructuresListener.refillCustomContainer((Container) container);
                 return;
             }
         }
