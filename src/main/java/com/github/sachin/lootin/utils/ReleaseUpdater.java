@@ -79,7 +79,7 @@ public final class ReleaseUpdater {
                     throw new IllegalStateException("The latest release has no Lootin JAR asset.");
                 }
 
-                Path pluginFile = plugin.getFile().toPath();
+                Path pluginFile = Path.of(plugin.getClass().getProtectionDomain().getCodeSource().getLocation().toURI());
                 Path updateDir = pluginFile.getParent().resolve("update");
                 Files.createDirectories(updateDir);
                 Path stagedFile = updateDir.resolve(pluginFile.getFileName().toString());
