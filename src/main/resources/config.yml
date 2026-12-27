@@ -11,6 +11,9 @@ gui-titles:
 
 debug-mode: false
 
+# Check the official GitHub Releases page for stable updates and stage them for the next restart.
+auto-update: true
+
  
 # Its bstats 
 metrics: true
