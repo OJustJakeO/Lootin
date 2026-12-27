@@ -4,12 +4,12 @@ plugins {
 }
 
 group = 'com.github.sachin.lootin'
-version = '14.0.2'
+version = '14.1.0'
 description = 'Loot per player'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
@@ -32,7 +32,7 @@ repositories {
 
 dependencies {
 //    compileOnly 'dev.folia:folia-api:1.21.1-R0.1-SNAPSHOT'
-    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    compileOnly 'io.papermc.paper:paper-api:26.4.1.build.91-beta'
     compileOnly 'org.jetbrains:annotations:21.0.1'
 
     implementation 'co.aikar:acf-paper:0.5.1-SNAPSHOT'
@@ -56,7 +56,7 @@ dependencies {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.release = 21
+    options.release = 25
 }
 
 processResources {
