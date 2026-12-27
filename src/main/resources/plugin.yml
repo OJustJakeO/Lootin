@@ -2,7 +2,7 @@ name: Lootin
 version: ${version}
 main: com.github.sachin.lootin.Lootin
 api-version: '26.4.1'
-authors: [ sachingorkar, DerexXD ]
+authors: [ FishCrazy004, sachingorkar, DerexXD ]
 softdepend: [ElytraVaults,Terra,CustomStructures,Oh_the_dungeons_youll_go,PlaceholderAPI,ProtocolLib,TerraformGenerator,BetterStructures,WorldGuard,JustLootIt]
 description: Loot per player
 api: []
@@ -10,6 +10,9 @@ folia-supported: false
 
 
 permissions:
+  lootin.admin:
+    description: Receives Lootin administrator branding and notices.
+    default: op
   lootin.breakchest.bypass:
     default: op
   lootin.breakelytraitemframe.bypass:
