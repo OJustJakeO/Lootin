@@ -24,6 +24,7 @@ permissions:
       lootin.command.reload: true
       lootin.command.set: true
       lootin.command.rwggive: true
+      lootin.command.rwg.loottable: true
       lootin.command.info: true
       lootin.command.clear: true
       lootin.command.test: true
