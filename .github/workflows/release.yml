@@ -36,6 +36,37 @@ jobs:
           fi
       - name: Build release JAR
         run: gradle --no-daemon -PreleaseVersion="${GITHUB_REF_NAME#v}" clean build
+      - name: Smoke test release JAR on Paper 26.4.1
+        shell: bash
+        run: |
+          mkdir -p smoke/plugins
+          cp build/libs/Lootin-*.jar smoke/plugins/Lootin.jar
+          echo "eula=true" > smoke/eula.txt
+          paper_builds=$(curl --fail --silent --show-error \
+            -H 'User-Agent: Lootin-CI (https://github.com/OJustJakeO/Lootin)' \
+            https://fill.papermc.io/v3/projects/paper/versions/26.4.1/builds)
+          paper_url=$(jq -r '.[] | select(.id == 91) | .downloads."server:default".url' <<< "$paper_builds")
+          paper_sha=$(jq -r '.[] | select(.id == 91) | .downloads."server:default".checksums.sha256' <<< "$paper_builds")
+          if [[ -z "$paper_url" || "$paper_url" == "null" || -z "$paper_sha" || "$paper_sha" == "null" ]]; then
+            echo "Could not resolve Paper 26.4.1 build 91 and its published SHA-256."
+            exit 1
+          fi
+          curl --fail --location --retry 3 --output smoke/paper.jar "$paper_url"
+          echo "$paper_sha  smoke/paper.jar" | sha256sum --check -
+          cd smoke
+          set +e
+          timeout 180s java -Xms1G -Xmx1G -jar paper.jar --nogui > server.log 2>&1
+          status=$?
+          set -e
+          if [[ "$status" -ne 124 && "$status" -ne 137 && "$status" -ne 0 ]]; then
+            cat server.log
+            exit "$status"
+          fi
+          if ! grep -E "Enabling Lootin v|Lootin Remastered v" server.log; then
+            cat server.log
+            echo "Paper did not report Lootin as enabled."
+            exit 1
+          fi
       - name: Verify and checksum release JAR
         shell: bash
         run: |
