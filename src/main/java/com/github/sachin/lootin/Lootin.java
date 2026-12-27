@@ -143,6 +143,7 @@ public class Lootin extends JavaPlugin {
             getLogger().info("Found ElytraVaults, disabling Elytra item frame handling.");
         }
 
+        pm.registerEvents(new AdminBrandingListener(), plugin);
         pm.registerEvents(new ChunkLoadListener(), plugin);
         pm.registerEvents(new InventoryListeners(), plugin);
         pm.registerEvents(new ChestEvents(), plugin);
