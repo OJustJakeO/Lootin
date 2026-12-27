@@ -134,6 +134,7 @@ public class Lootin extends JavaPlugin {
         commandManager.getCommandCompletions().registerCompletion("loottables", c -> loottables);
         commandManager.registerCommand(new Commands(plugin));
         reloadConfigs();
+        ReleaseUpdater.check(this);
 
         // register listeners
         PluginManager pm = getServer().getPluginManager();
