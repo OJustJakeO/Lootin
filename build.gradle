@@ -119,6 +119,10 @@ tasks.named('shadowJar') {
     exclude 'acf-minecraft_zh_TW.properties'
 }
 
+tasks.named('jar') {
+    enabled = false
+}
+
 tasks.build {
     dependsOn tasks.shadowJar
 }
