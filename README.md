@@ -9,7 +9,7 @@ Lootin gives players separate loot from the same loot container. This branch upd
 - Java 25
 - Gradle 9.2.1
 
-The 26.4.1 Paper API dependency currently targets the published beta build. Treat this branch as a test build until the staging-server gameplay checklist below has passed.
+Minecraft 26.4.1 is the target stable game release. The Paper API artifact used to compile against it carries Paper's build-specific beta suffix; that artifact label does not mean the Minecraft 26.4.1 game release is experimental. This port has passed compilation and a Paper 26.4.1 startup smoke test, but full staging-server gameplay verification is still outstanding.
 
 ## Branding
 
@@ -47,7 +47,7 @@ gradle --no-daemon clean build
 
 The shaded plugin JAR is written to `build/libs/`. CI verifies that exactly one Lootin JAR is produced and that it contains `plugin.yml`; the Paper smoke test checks that Paper can load and enable it.
 
-## Required gameplay test pass before public deployment
+## Required gameplay test pass before stable deployment
 
 Run these checks on a staging copy of the world and with at least two player accounts:
 
@@ -59,7 +59,7 @@ Run these checks on a staging copy of the world and with at least two player acc
 6. Test Elytra item frames and each optional integration individually on the exact versions installed on the server.
 7. Confirm an update is staged only after a stable GitHub Release is published, then confirm Paper replaces the JAR after a full restart.
 
-A successful compile or Paper startup is not proof of full gameplay compatibility. Do not deploy this branch to a live public server until these checks pass.
+A successful compile or Paper startup is not proof of full gameplay compatibility. This build is suitable for controlled staging evaluation, not yet a verified stable production deployment. Do not deploy it to a live public server until these checks pass.
 
 ## Attribution and security
 
