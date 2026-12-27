@@ -9,7 +9,19 @@ Lootin gives players separate loot from the same loot container. This branch upd
 - Java 25
 - Gradle 9.2.1
 
-The 26.4.1 Paper API dependency currently targets the published beta build. Treat this branch as a test build until the server-side tests below have passed.
+The 26.4.1 Paper API dependency currently targets the published beta build. Treat this branch as a test build until the staging-server gameplay checklist below has passed.
+
+## Branding
+
+Operators and players with `lootin.admin` receive a short join message identifying Lootin, crediting FishCrazy004, and directing issues to `just_jake` on Discord. The permission defaults to operators.
+
+## Automatic updates
+
+- Stable releases are checked at server startup when `auto-update: true` (the default).
+- The updater downloads only release assets hosted through GitHub HTTPS, verifies the JAR against the release's `SHA256SUMS.txt`, checks that the archive contains `plugin.yml`, and stages it in Paper's `plugins/update/` directory.
+- Paper installs the staged JAR on the next full server restart. The updater does not replace a running plugin or reload it.
+- No recurring background check is performed; a newly published release is detected on the next server startup.
+- Disable with `auto-update: false` in `plugins/Lootin/config.yml`.
 
 ## Behaviour to preserve
 
@@ -33,15 +45,22 @@ Use JDK 25 and Gradle 9.2.1:
 gradle --no-daemon clean build
 ```
 
-The shaded plugin JAR is written to `build/libs/`.
+The shaded plugin JAR is written to `build/libs/`. CI verifies that exactly one Lootin JAR is produced and that it contains `plugin.yml`; the Paper smoke test checks that Paper can load and enable it.
 
-## Required test pass before public deployment
+## Required gameplay test pass before public deployment
+
+Run these checks on a staging copy of the world and with at least two player accounts:
 
 1. Open naturally generated loot chests from multiple player accounts; each player must receive their own loot.
 2. Test vanilla structures and datapack/custom loot tables.
 3. Test single chests, double chests, trapped chests, barrels and chest minecarts.
 4. Restart the server and verify each player's loot is unchanged.
-5. Test refill timing, blacklists, hoppers, explosions, break permissions and WorldGuard regions.
-6. Test optional integrations individually on the exact versions installed on the server.
+5. Test refill timing, blacklists, hoppers, hopper minecarts, explosions, break permissions and WorldGuard regions.
+6. Test Elytra item frames and each optional integration individually on the exact versions installed on the server.
+7. Confirm an update is staged only after a stable GitHub Release is published, then confirm Paper replaces the JAR after a full restart.
 
-Do not deploy this branch to a live public server until those checks pass on a staging copy of the world.
+A successful compile or Paper startup is not proof of full gameplay compatibility. Do not deploy this branch to a live public server until these checks pass.
+
+## Attribution and security
+
+Original Lootin contributors are credited in the project metadata and `NOTICE.md`. Security reports should follow `SECURITY.md`. Public source can be forked or copied; use the applicable license and repository access controls rather than relying on technical anti-copying measures.
