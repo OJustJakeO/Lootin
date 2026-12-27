@@ -154,8 +154,12 @@ public final class ReleaseUpdater {
                     Files.deleteIfExists(tempFile);
                 }
 
+                // Persist a one-shot notice so an administrator is informed after the
+                // downloaded update has been staged, even if the server restarts first.
+                Files.writeString(plugin.getDataFolder().toPath().resolve("pending-update-notice.txt"),
+                        tag, StandardCharsets.UTF_8);
                 plugin.getLogger().info("Verified and staged Lootin " + tag + " in plugins/update/."
-                        + " Paper will install it on the next full server restart.");
+                        + " An administrator will be notified on their next join. Paper will install it on the next full server restart.");
             } catch (Exception exception) {
                 plugin.getLogger().warning("Automatic update check failed safely: " + exception.getMessage());
             }
