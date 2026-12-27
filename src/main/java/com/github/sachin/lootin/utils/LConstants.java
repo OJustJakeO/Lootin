@@ -26,6 +26,7 @@ public class LConstants {
 
     public static final NamespacedKey BETTER_STRUC_KEY = Lootin.getKey("better-structures-name-key");
     public static final NamespacedKey CUSTOM_STRUC_KEY = Lootin.getKey("custom-structures-name-key");
+    public static final NamespacedKey SURVIVAL_PLACED_KEY = Lootin.getKey("survival-placed-key");
 
     public static final String TITLE_CHEST = "gui-titles.chest";
     public static final String TITLE_DOUBLE_CHEST = "gui-titles.double-chest";
@@ -34,6 +35,7 @@ public class LConstants {
 
     public static final String DELETE_ITEMS_CONFIG = "delete-items-on-break";
     public static final String PREVENT_EXPLOSIONS = "prevent-explosions";
+    public static final String PREVENT_HOPPER_EXTRACTION = "prevent-hopper-extraction";
     public static final String RESET_SEED = "reset-seed-on-fill";
     public static final String USE_NEW_LISTENER = "use-new-structure-generate-listener";
     public static final String PREVENT_ITEM_PLACING = "prevent-placing-items-in-container";
@@ -55,6 +57,10 @@ public class LConstants {
     public static final String BYPASS_GREIF_PLUGINS = "bypass-grief-plugins";
 
     public static final String KEEP_IN_MEMORY = "keep-in-memory";
+    public static final String CONVERT_JUSTLOOTIT_CONTAINERS = "convert-justlootit-containers";
+    public static final String KEEP_JUSTLOOTIT_KEYS = "keep-justlootit-keys";
+    public static final String LOG_JUSTLOOTIT_CONVERSIONS = "log-justlootit-conversions";
+    public static final String CONVERTING_FROM_JUSTLOOTIT = "messages.converting-from-justlootit";
 
     public static final String BLOCK_BREAK_WITHP = "messages.chestbreak-with-permission";
     public static final String BLOCK_BREAK_WITHOUTP = "messages.chestbreak-without-permission";
