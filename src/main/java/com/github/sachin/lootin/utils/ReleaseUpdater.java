@@ -53,6 +53,7 @@ public final class ReleaseUpdater {
                         .timeout(Duration.ofSeconds(20))
                         .header("Accept", "application/vnd.github+json")
                         .header("User-Agent", "Lootin-Minecraft-Plugin")
+                        .header("X-GitHub-Api-Version", "2022-11-28")
                         .GET().build();
 
                 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
@@ -96,11 +97,15 @@ public final class ReleaseUpdater {
                         jarName = name;
                         jarUrl = asset.get("browser_download_url").getAsString();
                     } else if ("SHA256SUMS.txt".equals(name)) {
+                        if (checksumUrl != null) {
+                            throw new IllegalStateException("Release contains multiple checksum manifests.");
+                        }
                         checksumUrl = asset.get("browser_download_url").getAsString();
                     }
                 }
-                if (jarName == null || checksumUrl == null) {
-                    throw new IllegalStateException("Release must contain exactly one Lootin JAR and SHA256SUMS.txt.");
+                String expectedJarName = "Lootin-" + tag.replaceFirst("^[vV]", "") + ".jar";
+                if (jarName == null || checksumUrl == null || !expectedJarName.equals(jarName)) {
+                    throw new IllegalStateException("Release must contain the version-matched Lootin JAR and SHA256SUMS.txt.");
                 }
 
                 String expectedHash = readExpectedHash(client, checksumUrl, jarName);
