@@ -165,19 +165,33 @@ public class StorageConverterUtility {
     }
 
     private static void writeToFile(byte[] data,UUID containerID) throws IOException {
-        File file = new File(getDataFile(),containerID.toString());
-        if(!file.exists()) file.createNewFile();
-        try (FileOutputStream fileOutputStream = new FileOutputStream(file)) {
-            fileOutputStream.write(data);
+        File directory = getDataFile();
+        java.nio.file.Files.createDirectories(directory.toPath());
+        java.nio.file.Path target = directory.toPath().resolve(containerID.toString());
+        if (java.nio.file.Files.isSymbolicLink(target)) {
+            throw new IOException("Refusing to overwrite a symbolic-link loot data file.");
+        }
+        java.nio.file.Path temporary = java.nio.file.Files.createTempFile(directory.toPath(),
+                containerID.toString() + "-", ".tmp");
+        try {
+            try (java.io.OutputStream output = java.nio.file.Files.newOutputStream(temporary)) {
+                output.write(data);
+            }
+            try {
+                java.nio.file.Files.move(temporary, target,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+                        java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+            } catch (java.nio.file.AtomicMoveNotSupportedException ignored) {
+                java.nio.file.Files.move(temporary, target,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            java.nio.file.Files.deleteIfExists(temporary);
         }
     }
 
     private static byte[] readFromFile(File file) throws IOException {
-        try (FileInputStream fileInputStream = new FileInputStream(file)) {
-            byte[] data = new byte[fileInputStream.available()];
-            fileInputStream.read(data);
-            return data;
-        }
+        return java.nio.file.Files.readAllBytes(file.toPath());
     }
 
     public static boolean isValidUUID(String string){
