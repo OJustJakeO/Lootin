@@ -40,7 +40,7 @@ dependencies {
 //    implementation files('lib/BetterStructures-1.6.10.jar')
     // OhTheDungeonsYoullGo is integrated through a reflective event bridge; no compile-time jar needed.
 
-    compileOnly 'me.clip:placeholderapi:2.12.2'
+    compileOnly 'me.clip:placeholderapi:2.12.3'
     compileOnly 'com.comphenix.protocol:ProtocolLib:4.7.0'
     compileOnly('com.sk89q.worldguard:worldguard-bukkit:7.0.17') { transitive = false }
     compileOnly('com.sk89q.worldguard:worldguard-core:7.0.17') { transitive = false }
